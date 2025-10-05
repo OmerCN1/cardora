@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Omer Bank — Credit Card Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading" data-theme="purple-red">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#">
+        <img src="images/logo.png" alt="Omer Bank logo" class="brand-logo" />
+        <span class="brand-title">Omer Bank</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <nav id="site-nav" class="nav">
+        <a href="#card">Card Preview</a>
+        <a href="#customize">Customize</a>
+        <a href="#installments">Installments</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Stage -->
+  <section id="card" class="stage">
+    <div class="decor decor-1"></div>
+    <div class="decor decor-2"></div>
+
+    <!-- Confetti layer -->
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="container">
+      <div class="card-wrap">
+        <!-- Skeleton/Shimmer (visible while body.hasClass 'is-loading') -->
+        <div class="skeleton-card" role="status" aria-live="polite">
+          <div class="sk-header">
+            <div class="sk-logo shimmer"></div>
+            <div class="sk-nfc shimmer"></div>
+          </div>
+          <div class="sk-chip-row">
+            <div class="sk-chip shimmer"></div>
+            <div class="sk-holo shimmer"></div>
+          </div>
+          <div class="sk-lines">
+            <div class="sk-line long shimmer"></div>
+            <div class="sk-line mid shimmer"></div>
+            <div class="sk-line short shimmer"></div>
+          </div>
+          <div class="sk-footer">
+            <div class="sk-dot shimmer"></div>
+            <div class="sk-dot shimmer overlap"></div>
+          </div>
+          <span class="sk-text">Loading card preview…</span>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="card-3d" id="card3d" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the card">
+          <!-- FRONT -->
+          <article class="card face front-face" aria-label="Front of the card">
+            <header class="card-header">
+              <span class="issuer">
+                <img src="images/logo.png" alt="" class="issuer-logo" />
+                <span class="issuer-name">Omer Bank</span>
+              </span>
+
+              <svg class="nfc" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12c0-3 1.2-5.7 3.2-7.7M7.2 16.8c-.9-1.2-1.5-2.7-1.5-4.5s.6-3.3 1.5-4.5M11 18.5c-2-2-3.3-4.9-3.3-8.2S9 4.1 11 2.1M14.8 20c-2.8-2.8-4.7-6.9-4.7-11.3S12 0.1 14.8-2.7"
+                      fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </header>
+
+            <div class="chip-row">
+              <img src="images/chip.png" alt="" class="chip" />
+              <span class="holo" aria-hidden="true"></span>
+            </div>
+
+            <div class="card-details">
+              <div class="left">
+                <p class="label">Card Number</p>
+                <p class="number" id="uiNumber" aria-label="Card number">8050&nbsp;2030&nbsp;3020&nbsp;5040</p>
+
+                <p class="label">Cardholder</p>
+                <p class="name" id="uiName" aria-label="Cardholder name">PREM KUMAR SHAHI</p>
+              </div>
+
+              <div class="right">
+                <p class="label">Valid Thru</p>
+                <p class="valid" id="uiExpiry">05/28</p>
+              </div>
+            </div>
+
+            <footer class="badges">
+              <span class="net net-master" aria-label="Mastercard"></span>
+              <span class="net net-master overlap" aria-hidden="true"></span>
+              <span class="issuer-small">World • Platinum</span>
+            </footer>
+
+            <div class="microprint" aria-hidden="true">
+              OMER • SECURE • OMER • SECURE • OMER • SECURE • OMER • SECURE •
+            </div>
+          </article>
+
+          <!-- BACK -->
+          <article class="card face back-face" aria-label="Back of the card">
+            <p class="svc">For customer service call +1 (800) 555-0134 or email support@examplebank.com</p>
+            <div class="magnetic-strip"></div>
+            <div class="sig-cvv">
+              <div class="signature" aria-label="Signature panel"><span>Authorized Signature</span></div>
+              <div class="cvv" id="uiCVV" aria-label="Security code">CVV 005</div>
+            </div>
+            <div class="back-info">
+              <div class="bin"><span class="label">BIN</span><span id="uiBIN">5399 12</span></div>
+              <div class="type"><span class="label">Type</span><span id="uiType">Credit • Contactless</span></div>
+              <div class="issuer-id"><span class="label">Issuer ID</span><span id="uiIssuerId">OR-2107-WB</span></div>
+            </div>
+            <p class="terms">This card is the property of the issuer and must be returned upon request. Use is governed by the Cardholder Agreement. Report loss or theft immediately. Unauthorized use is prohibited.</p>
+          </article>
+        </div>
+
+        <p class="hint">Tap / click or press Enter to flip the card</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customize -->
+  <section id="customize" class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Customize the Preview</h2>
+        <p class="muted">Edit the fields to update the card in real time. Card number is auto-spaced and checked with the Luhn algorithm.</p>
+
+        <form id="cardForm" class="form">
+          <label>
+            <span>Cardholder Name</span>
+            <input type="text" id="name" placeholder="Jane Q. Public" maxlength="26" />
+          </label>
+
+          <label>
+            <span>Card Number</span>
+            <input type="text" id="number" inputmode="numeric" autocomplete="off" placeholder="#### #### #### ####" maxlength="19" />
+            <small id="numberHelp" class="help-txt" aria-live="polite"></small>
+          </label>
+
+          <div class="grid-2">
+            <label>
+              <span>Expiry (MM/YY)</span>
+              <input type="text" id="expiry" inputmode="numeric" placeholder="MM/YY" maxlength="5" />
+            </label>
+
+            <label>
+              <span>CVV</span>
+              <input type="text" id="cvv" inputmode="numeric" placeholder="3 digits" maxlength="4" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              <span>Card Tier</span>
+              <select id="tier">
+                <option value="World • Platinum" selected>World • Platinum</option>
+                <option value="Gold">Gold</option>
+                <option value="Standard">Standard</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Theme</span>
+              <select id="theme">
+                <option value="purple-red" selected>Purple / Red</option>
+                <option value="deep-blue">Deep Blue</option>
+                <option value="emerald">Emerald</option>
+                <option value="mono">Monochrome</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="button" id="flipBtn" class="btn">Flip Card</button>
+        </form>
+      </div>
+
+      <aside class="callout">
+        <h3>Tips</h3>
+        <ul>
+          <li>Place your own files at <code>images/logo.png</code> and <code>images/chip.png</code>.</li>
+          <li>Switch themes from the dropdown—colors adapt instantly.</li>
+          <li>Focusing the CVV field auto-shows the back of the card.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Installments -->
+  <section id="installments" class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Installment Plan</h2>
+        <p class="muted">Calculate monthly payments and confirm. If your card number passes the Luhn check, a confetti celebration will play.</p>
+
+        <form id="instForm" class="form">
+          <label>
+            <span>Purchase Amount (TRY)</span>
+            <input id="amt" type="number" min="1" step="1" placeholder="2500" />
+          </label>
+
+          <div class="grid-2">
+            <label>
+              <span>Installments</span>
+              <select id="inst">
+                <option value="1">Upfront</option>
+                <option value="3">3</option>
+                <option value="6">6</option>
+                <option value="9">9</option>
+                <option value="12">12</option>
+              </select>
+            </label>
+            <label>
+              <span>Fee (%)</span>
+              <input id="fee" type="number" value="1.8" step="0.1" />
+            </label>
+          </div>
+
+          <div id="instOut" class="callout muted">Enter an amount to see totals.</div>
+
+          <button type="button" id="approveBtn" class="btn">Approve Plan</button>
+        </form>
+      </div>
+
+      <aside class="callout">
+        <h3>How it works</h3>
+        <ul>
+          <li><b>Total</b> = Amount × (1 + Fee)</li>
+          <li><b>Monthly</b> = Total ÷ Installments</li>
+          <li>Confetti triggers when the card number looks valid.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Card & UI Features</h2>
+      <div class="features">
+        <article class="feature"><h4>Realistic Layout</h4><p>Chip, hologram, network mark, microprint, and issuer badges—styled to feel like a modern card.</p></article>
+        <article class="feature"><h4>Accessible & Responsive</h4><p>Keyboard flip, focus rings, ARIA labels, and fluid scaling down to small screens.</p></article>
+        <article class="feature"><h4>Live Preview</h4><p>Type a number and see formatted groups with instant Luhn feedback.</p></article>
+        <article class="feature"><h4>Theming</h4><p>Switch themes with CSS variables; extend easily with your brand palette.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section alt">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq"><summary>Can I replace the logo and chip with my own files?</summary><p>Yes—place your files at <code>images/logo.png</code> and <code>images/chip.png</code> or update the paths.</p></details>
+      <details class="faq"><summary>Is this card real?</summary><p>No, this is a front-end demo. The numbers and details are fictitious.</p></details>
+      <details class="faq"><summary>How do I add more themes?</summary><p>Duplicate a <code>--theme-*</code> set in <code>style.css</code> and register it in the theme select.</p></details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> Omer Bank — Demo UI</span>
+      <span class="muted">All trademarks belong to their owners.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
