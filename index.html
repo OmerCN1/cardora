@@ -1,45 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Omer Bank — Credit Card Demo</title>
+  <title>Cardora — Dinamik Kredi Kartı Görselleştirme</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="is-loading" data-theme="purple-red">
   <!-- Header -->
   <header class="site-header">
     <div class="container">
       <a class="brand" href="#">
-        <img src="images/logo.png" alt="Omer Bank logo" class="brand-logo" />
-        <span class="brand-title">Omer Bank</span>
+        <img src="images/logo.png" alt="Cardora logo" class="brand-logo" />
+        <span class="brand-title">Cardora</span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-        ☰
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç/kapat">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
 
       <nav id="site-nav" class="nav">
-        <a href="#card">Card Preview</a>
-        <a href="#customize">Customize</a>
-        <a href="#installments">Installments</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
+        <a href="#card">Kart Önizleme</a>
+        <a href="#customize">Özelleştir</a>
+        <a href="#installments">Taksit Planı</a>
+        <a href="#calculator">Hesaplayıcılar</a>
+        <a href="#comparison">Karşılaştırma</a>
       </nav>
     </div>
   </header>
 
-  <!-- Stage -->
+  <!-- Hero Section with Card -->
   <section id="card" class="stage">
     <div class="decor decor-1"></div>
     <div class="decor decor-2"></div>
+    <div class="decor decor-3"></div>
 
     <!-- Confetti layer -->
     <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
     <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="gradient-text">Dinamik Kredi Kartı</span>
+            <span class="gradient-text">Görselleştirme Aracı</span>
+          </h1>
+          <p class="hero-subtitle">3D kart önizlemesi, taksit hesaplama, faiz analizi ve daha fazlası</p>
+        </div>
+      </div>
+
       <div class="card-wrap">
-        <!-- Skeleton/Shimmer (visible while body.hasClass 'is-loading') -->
+        <!-- Skeleton/Shimmer -->
         <div class="skeleton-card" role="status" aria-live="polite">
           <div class="sk-header">
             <div class="sk-logo shimmer"></div>
@@ -58,17 +75,18 @@
             <div class="sk-dot shimmer"></div>
             <div class="sk-dot shimmer overlap"></div>
           </div>
-          <span class="sk-text">Loading card preview…</span>
+          <span class="sk-text">Kart yükleniyor…</span>
         </div>
 
         <!-- 3D Card -->
-        <div class="card-3d" id="card3d" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the card">
+        <div class="card-3d" id="card3d" role="button" tabindex="0" aria-pressed="false" aria-label="Kartı çevir">
           <!-- FRONT -->
-          <article class="card face front-face" aria-label="Front of the card">
+          <article class="card face front-face" aria-label="Kartın ön yüzü">
+            <div class="card-shine"></div>
             <header class="card-header">
               <span class="issuer">
                 <img src="images/logo.png" alt="" class="issuer-logo" />
-                <span class="issuer-name">Omer Bank</span>
+                <span class="issuer-name">Cardora Bank</span>
               </span>
 
               <svg class="nfc" viewBox="0 0 24 24" aria-hidden="true">
@@ -84,16 +102,16 @@
 
             <div class="card-details">
               <div class="left">
-                <p class="label">Card Number</p>
-                <p class="number" id="uiNumber" aria-label="Card number">8050&nbsp;2030&nbsp;3020&nbsp;5040</p>
+                <p class="label">Kart Numarası</p>
+                <p class="number" id="uiNumber" aria-label="Kart numarası"></p>
 
-                <p class="label">Cardholder</p>
-                <p class="name" id="uiName" aria-label="Cardholder name">OMER CAN UNLU</p>
+                <p class="label">Kart Sahibi</p>
+                <p class="name" id="uiName" aria-label="Kart sahibi adı"></p>
               </div>
 
               <div class="right">
-                <p class="label">Valid Thru</p>
-                <p class="valid" id="uiExpiry">05/28</p>
+                <p class="label">Geçerlilik</p>
+                <p class="valid" id="uiExpiry"></p>
               </div>
             </div>
 
@@ -104,173 +122,372 @@
             </footer>
 
             <div class="microprint" aria-hidden="true">
-              OMER • SECURE • OMER • SECURE • OMER • SECURE • OMER • SECURE •
+              CARDORA • SECURE • CARDORA • SECURE • CARDORA • SECURE • CARDORA • SECURE •
             </div>
           </article>
 
           <!-- BACK -->
-          <article class="card face back-face" aria-label="Back of the card">
-            <p class="svc">For customer service call +1 (800) 555-0134 or email support@examplebank.com</p>
+          <article class="card face back-face" aria-label="Kartın arka yüzü">
+            <p class="svc">Müşteri hizmetleri için +90 (212) 555-0134 numaralı telefonu arayın veya destek@cardora.com adresine e-posta gönderin</p>
             <div class="magnetic-strip"></div>
             <div class="sig-cvv">
-              <div class="signature" aria-label="Signature panel"><span>Authorized Signature</span></div>
-              <div class="cvv" id="uiCVV" aria-label="Security code">CVV 005</div>
+              <div class="signature" aria-label="İmza paneli"><span>Yetkili İmza</span></div>
+              <div class="cvv" id="uiCVV" aria-label="Güvenlik kodu">CVV</div>
             </div>
             <div class="back-info">
               <div class="bin"><span class="label">BIN</span><span id="uiBIN">5399 12</span></div>
-              <div class="type"><span class="label">Type</span><span id="uiType">Credit • Contactless</span></div>
-              <div class="issuer-id"><span class="label">Issuer ID</span><span id="uiIssuerId">OR-2107-WB</span></div>
+              <div class="type"><span class="label">Tip</span><span id="uiType">Kredi • Temassız</span></div>
+              <div class="issuer-id"><span class="label">Banka ID</span><span id="uiIssuerId">CR-2107-WB</span></div>
             </div>
-            <p class="terms">This card is the property of the issuer and must be returned upon request. Use is governed by the Cardholder Agreement. Report loss or theft immediately. Unauthorized use is prohibited.</p>
+            <p class="terms">Bu kart, kartı veren kuruluşun mülkiyetindedir ve talep edildiğinde iade edilmelidir. Kullanım, Kart Sahibi Sözleşmesi ile yönetilir. Kayıp veya hırsızlık durumunda derhal bildirin. Yetkisiz kullanım yasaktır.</p>
           </article>
         </div>
 
-        <p class="hint">Tap / click or press Enter to flip the card</p>
+        <p class="hint">Kartı çevirmek için dokunun / tıklayın veya Enter'a basın</p>
       </div>
     </div>
   </section>
 
-  <!-- Customize -->
+  <!-- Customize Section -->
   <section id="customize" class="section">
-    <div class="container grid-2">
-      <div>
-        <h2>Customize the Preview</h2>
-        <p class="muted">Edit the fields to update the card in real time. Card number is auto-spaced and checked with the Luhn algorithm.</p>
-
-        <form id="cardForm" class="form">
-          <label>
-            <span>Cardholder Name</span>
-            <input type="text" id="name" placeholder="Jane Q. Public" maxlength="26" />
-          </label>
-
-          <label>
-            <span>Card Number</span>
-            <input type="text" id="number" inputmode="numeric" autocomplete="off" placeholder="#### #### #### ####" maxlength="19" />
-            <small id="numberHelp" class="help-txt" aria-live="polite"></small>
-          </label>
-
-          <div class="grid-2">
-            <label>
-              <span>Expiry (MM/YY)</span>
-              <input type="text" id="expiry" inputmode="numeric" placeholder="MM/YY" maxlength="5" />
-            </label>
-
-            <label>
-              <span>CVV</span>
-              <input type="text" id="cvv" inputmode="numeric" placeholder="3 digits" maxlength="4" />
-            </label>
-          </div>
-
-          <div class="grid-2">
-            <label>
-              <span>Card Tier</span>
-              <select id="tier">
-                <option value="World • Platinum" selected>World • Platinum</option>
-                <option value="Gold">Gold</option>
-                <option value="Standard">Standard</option>
-              </select>
-            </label>
-
-            <label>
-              <span>Theme</span>
-              <select id="theme">
-                <option value="purple-red" selected>Purple / Red</option>
-                <option value="deep-blue">Deep Blue</option>
-                <option value="emerald">Emerald</option>
-                <option value="mono">Monochrome</option>
-              </select>
-            </label>
-          </div>
-
-          <button type="button" id="flipBtn" class="btn">Flip Card</button>
-        </form>
+    <div class="container">
+      <div class="section-header">
+        <h2>Kartı Özelleştir</h2>
+        <p class="muted">Alanları düzenleyerek kartı gerçek zamanlı olarak güncelleyin. Kart numarası otomatik formatlanır ve Luhn algoritması ile kontrol edilir.</p>
       </div>
 
-      <aside class="callout">
-        <h3>Tips</h3>
-        <ul>
-          <li>Place your own files at <code>images/logo.png</code> and <code>images/chip.png</code>.</li>
-          <li>Switch themes from the dropdown—colors adapt instantly.</li>
-          <li>Focusing the CVV field auto-shows the back of the card.</li>
-        </ul>
-      </aside>
+      <div class="grid-2">
+        <div class="form-container">
+          <form id="cardForm" class="form">
+            <div class="form-group">
+              <label>
+                <span>Kart Sahibi Adı</span>
+                <input type="text" id="name" placeholder="Ad Soyad" maxlength="26" />
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <span>Kart Numarası</span>
+                <input type="text" id="number" inputmode="numeric" autocomplete="off" placeholder="#### #### #### ####" maxlength="19" />
+                <small id="numberHelp" class="help-txt" aria-live="polite"></small>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <span>Son Kullanma (AA/YY)</span>
+                  <input type="text" id="expiry" inputmode="numeric" placeholder="MM/YY" maxlength="5" />
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>CVV</span>
+                  <input type="text" id="cvv" inputmode="numeric" placeholder="3 haneli" maxlength="4" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <span>Kart Seviyesi</span>
+                  <select id="tier">
+                    <option value="World • Platinum" selected>World • Platinum</option>
+                    <option value="Gold">Gold</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Infinite">Infinite</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <span>Tema</span>
+                  <select id="theme">
+                    <option value="purple-red" selected>Mor / Kırmızı</option>
+                    <option value="deep-blue">Derin Mavi</option>
+                    <option value="emerald">Zümrüt</option>
+                    <option value="mono">Monokrom</option>
+                    <option value="ocean">Okyanus</option>
+                    <option value="sunset">Gün Batımı</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="flipBtn" class="btn btn-primary">Kartı Çevir</button>
+              <button type="button" id="resetBtn" class="btn btn-secondary">Sıfırla</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="info-panel">
+          <h3>💡 İpuçları</h3>
+          <ul>
+            <li>Kendi logonuzu <code>images/logo.png</code> ve chip görselinizi <code>images/chip.png</code> konumuna yerleştirin.</li>
+            <li>Açılır menüden temaları değiştirin—renkler anında uyarlanır.</li>
+            <li>CVV alanına odaklandığınızda kartın arkası otomatik gösterilir.</li>
+            <li>Kart numarası Luhn algoritması ile doğrulanır.</li>
+          </ul>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- Installments -->
-  <section id="installments" class="section">
-    <div class="container grid-2">
-      <div>
-        <h2>Installment Plan</h2>
-        <p class="muted">Calculate monthly payments and confirm. If your card number passes the Luhn check, a confetti celebration will play.</p>
-
-        <form id="instForm" class="form">
-          <label>
-            <span>Purchase Amount (TRY)</span>
-            <input id="amt" type="number" min="1" step="1" placeholder="2500" />
-          </label>
-
-          <div class="grid-2">
-            <label>
-              <span>Installments</span>
-              <select id="inst">
-                <option value="1">Upfront</option>
-                <option value="3">3</option>
-                <option value="6">6</option>
-                <option value="9">9</option>
-                <option value="12">12</option>
-              </select>
-            </label>
-            <label>
-              <span>Fee (%)</span>
-              <input id="fee" type="number" value="1.8" step="0.1" />
-            </label>
-          </div>
-
-          <div id="instOut" class="callout muted">Enter an amount to see totals.</div>
-
-          <button type="button" id="approveBtn" class="btn">Approve Plan</button>
-        </form>
+  <!-- Installments Section -->
+  <section id="installments" class="section alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Taksit Planı Hesaplayıcı</h2>
+        <p class="muted">Aylık ödemeleri hesaplayın ve onaylayın. Kart numaranız geçerli görünüyorsa kutlama animasyonu oynar.</p>
       </div>
 
-      <aside class="callout">
-        <h3>How it works</h3>
-        <ul>
-          <li><b>Total</b> = Amount × (1 + Fee)</li>
-          <li><b>Monthly</b> = Total ÷ Installments</li>
-          <li>Confetti triggers when the card number looks valid.</li>
-        </ul>
-      </aside>
+      <div class="grid-2">
+        <div class="form-container">
+          <form id="instForm" class="form">
+            <div class="form-group">
+              <label>
+                <span>Alışveriş Tutarı (₺)</span>
+                <input id="amt" type="number" min="1" step="1" placeholder="2500" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <span>Taksit Sayısı</span>
+                  <select id="inst">
+                    <option value="1">Peşin</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="6">6</option>
+                    <option value="9">9</option>
+                    <option value="12" selected>12</option>
+                    <option value="18">18</option>
+                    <option value="24">24</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-group">
+                <label>
+                  <span>Komisyon Oranı (%)</span>
+                  <input id="fee" type="number" value="1.8" step="0.1" min="0" />
+                </label>
+              </div>
+            </div>
+
+            <div id="instOut" class="result-box">
+              <div class="result-item">
+                <span class="result-label">Toplam Tutar</span>
+                <span class="result-value" id="totalAmount">₺0,00</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Aylık Ödeme</span>
+                <span class="result-value highlight" id="monthlyPayment">₺0,00</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Taksit Sayısı</span>
+                <span class="result-value" id="installmentCount">0</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="approveBtn" class="btn btn-primary">Planı Onayla</button>
+              <button type="button" id="scheduleBtn" class="btn btn-secondary">Ödeme Takvimi</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="payment-schedule" id="paymentSchedule">
+          <h3>Ödeme Takvimi</h3>
+          <div class="schedule-list" id="scheduleList">
+            <p class="empty-state">Ödeme takvimi görüntülemek için planı onaylayın</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Features -->
+  <!-- Calculator Section -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gelişmiş Hesaplayıcılar</h2>
+        <p class="muted">Faiz, kredi limiti ve ödül puanları için hesaplama araçları</p>
+      </div>
+
+      <div class="calculator-grid">
+        <!-- Interest Calculator -->
+        <div class="calculator-card">
+          <div class="calc-header">
+            <h3>💰 Faiz Hesaplayıcı</h3>
+            <p class="muted">Kredi kartı faiz oranınızı hesaplayın</p>
+          </div>
+          <form class="calc-form">
+            <div class="form-group">
+              <label>
+                <span>Borç Tutarı (₺)</span>
+                <input type="number" id="debtAmount" min="0" step="100" placeholder="10000" />
+              </label>
+            </div>
+            <div class="form-group">
+              <label>
+                <span>Aylık Faiz Oranı (%)</span>
+                <input type="number" id="interestRate" value="2.5" step="0.1" min="0" />
+              </label>
+            </div>
+            <div class="form-group">
+              <label>
+                <span>Ödeme Süresi (Ay)</span>
+                <input type="number" id="paymentMonths" value="12" min="1" max="60" />
+              </label>
+            </div>
+            <button type="button" id="calcInterestBtn" class="btn btn-primary">Hesapla</button>
+            <div class="calc-result" id="interestResult"></div>
+          </form>
+        </div>
+
+        <!-- Credit Limit Calculator -->
+        <div class="calculator-card">
+          <div class="calc-header">
+            <h3>💳 Kredi Limiti Hesaplayıcı</h3>
+            <p class="muted">Gelirinize göre kredi limitinizi tahmin edin</p>
+          </div>
+          <form class="calc-form">
+            <div class="form-group">
+              <label>
+                <span>Aylık Gelir (₺)</span>
+                <input type="number" id="monthlyIncome" min="0" step="100" placeholder="15000" />
+              </label>
+            </div>
+            <div class="form-group">
+              <label>
+                <span>Kredi Notu</span>
+                <select id="creditScore">
+                  <option value="excellent">Mükemmel (800+)</option>
+                  <option value="good" selected>İyi (700-799)</option>
+                  <option value="fair">Orta (600-699)</option>
+                  <option value="poor">Düşük (600-)</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" id="calcLimitBtn" class="btn btn-primary">Hesapla</button>
+            <div class="calc-result" id="limitResult"></div>
+          </form>
+        </div>
+
+        <!-- Rewards Calculator -->
+        <div class="calculator-card">
+          <div class="calc-header">
+            <h3>🎁 Ödül Puanları Hesaplayıcı</h3>
+            <p class="muted">Harcamalarınızdan ne kadar puan kazanacağınızı hesaplayın</p>
+          </div>
+          <form class="calc-form">
+            <div class="form-group">
+              <label>
+                <span>Aylık Harcama (₺)</span>
+                <input type="number" id="monthlySpend" min="0" step="100" placeholder="5000" />
+              </label>
+            </div>
+            <div class="form-group">
+              <label>
+                <span>Puan Oranı (%)</span>
+                <input type="number" id="rewardRate" value="1" step="0.1" min="0" max="10" />
+              </label>
+            </div>
+            <button type="button" id="calcRewardsBtn" class="btn btn-primary">Hesapla</button>
+            <div class="calc-result" id="rewardsResult"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section id="comparison" class="section alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kart Karşılaştırma</h2>
+        <p class="muted">Farklı taksit planlarını karşılaştırın</p>
+      </div>
+
+      <div class="comparison-container">
+        <div class="comparison-controls">
+          <div class="form-group">
+            <label>
+              <span>Alışveriş Tutarı (₺)</span>
+              <input type="number" id="compareAmount" min="1" step="100" value="5000" />
+            </label>
+          </div>
+        </div>
+
+        <div class="comparison-table" id="comparisonTable">
+          <div class="comparison-header">
+            <div class="comp-cell">Taksit</div>
+            <div class="comp-cell">Toplam</div>
+            <div class="comp-cell">Aylık</div>
+            <div class="comp-cell">Komisyon</div>
+          </div>
+          <div class="comparison-body" id="comparisonBody">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
   <section id="features" class="section">
     <div class="container">
-      <h2>Card & UI Features</h2>
-      <div class="features">
-        <article class="feature"><h4>Realistic Layout</h4><p>Chip, hologram, network mark, microprint, and issuer badges—styled to feel like a modern card.</p></article>
-        <article class="feature"><h4>Accessible & Responsive</h4><p>Keyboard flip, focus rings, ARIA labels, and fluid scaling down to small screens.</p></article>
-        <article class="feature"><h4>Live Preview</h4><p>Type a number and see formatted groups with instant Luhn feedback.</p></article>
-        <article class="feature"><h4>Theming</h4><p>Switch themes with CSS variables; extend easily with your brand palette.</p></article>
+      <div class="section-header">
+        <h2>Özellikler</h2>
+        <p class="muted">Kart ve arayüz özellikleri</p>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section alt">
-    <div class="container">
-      <h2>Frequently Asked Questions</h2>
-      <details class="faq"><summary>Can I replace the logo and chip with my own files?</summary><p>Yes—place your files at <code>images/logo.png</code> and <code>images/chip.png</code> or update the paths.</p></details>
-      <details class="faq"><summary>Is this card real?</summary><p>No, this is a front-end demo. The numbers and details are fictitious.</p></details>
-      <details class="faq"><summary>How do I add more themes?</summary><p>Duplicate a <code>--theme-*</code> set in <code>style.css</code> and register it in the theme select.</p></details>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h4>Gerçekçi Tasarım</h4>
+          <p>Chip, hologram, network işareti, mikro yazı ve banka rozetleri—modern bir kart hissi veren stil.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">♿</div>
+          <h4>Erişilebilir & Responsive</h4>
+          <p>Klavye ile çevirme, odak halkaları, ARIA etiketleri ve küçük ekranlara kadar akıcı ölçeklendirme.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h4>Canlı Önizleme</h4>
+          <p>Numara yazın ve anında Luhn geri bildirimi ile formatlanmış grupları görün.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h4>Temalar</h4>
+          <p>CSS değişkenleri ile temaları değiştirin; marka paletinizle kolayca genişletin.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h4>Gelişmiş Hesaplamalar</h4>
+          <p>Faiz, kredi limiti ve ödül puanları için kapsamlı hesaplayıcılar.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h4>Ödeme Takvimi</h4>
+          <p>Taksit planlarınızı görselleştirin ve ödeme tarihlerinizi takip edin.</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <span>© <span id="year"></span> Omer Bank — Demo UI</span>
-      <span class="muted">All trademarks belong to their owners.</span>
+      <div class="footer-content">
+        <span>© <span id="year"></span> Cardora — Dinamik Kredi Kartı Aracı</span>
+        <span class="muted">Tüm ticari markalar sahiplerine aittir.</span>
+      </div>
     </div>
   </footer>
 
